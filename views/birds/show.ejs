@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= bird.name %></title> <!-- Dynamic title based on bird name -->
+</head>
+
+<body>
+    <h1><%= bird.name %></h1> <!-- Display bird name -->
+    <!-- Conditional rendering based on bird's readiness -->
+    <% if (bird.canFly) { %>
+        <p>This bird is able to fly!</p>
+    <% } else { %>
+        <p>This bird is not able to fly!</p>
+    <% } %>
+    <a href="/birds/">Back to Birds</a>
+</body>
+
+</html>

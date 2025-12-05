@@ -36,6 +36,13 @@ app.get("/birds/new", (req, res) => {
     res.render("birds/new.ejs");
 });
 
+// GET /birds/:birdId
+app.get("/birds/:birdId", async (req, res) => {
+    const foundBird = await Bird.findById(req.params.birdId);
+    res.render("birds/show.ejs", { bird: foundBird });
+});
+
+
 // POST /birds
 app.post("/birds", async (req, res) => {
     if (req.body.canFly === "on") {

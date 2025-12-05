@@ -11,7 +11,9 @@
     <h1>All Birds</h1>
     <ul>
         <% birds.forEach(bird=> { %>
-            <li><%= bird.name %></li>
+            <li>
+                <a href="/birds/<%= bird._id %>"> <%= bird.name %> </a>
+            </li>
         <% }); %>
     </ul>
 </body>
