@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <title>Create a Bird</title>
+</head>
+
+<body>
+    <!-- update the header -->
+    <h1>Edit <%= bird.name %></h1>
+    <form action="/birds/<%=bird._id%>?_method=PUT" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" name="name" value="<%= bird.name %>" required/>
+
+        <label for="canFly">Able to Fly?</label>
+        <input 
+            type="checkbox" 
+            name="canFly"
+            <% if (bird.canFly) { %>
+                checked
+            <% } %> 
+        />
+
+        <label for="description">Description:</label>
+        <textarea name="description" maxLength="150" required><%= bird.description %></textarea>
+
+        <label for="image">Image URL of the Bird:</label>
+        <input type ="url" name="image" id="image" value="<%= bird.image %>" />
+
+        
+        <!-- Image Preview -->
+        <img id="birdPreview" src="<%= bird.image ? bird.image : "https://cdn.pixabay.com/photo/2022/12/10/16/17/dove-of-peace-7647368_1280.jpg" %>" alt="Bird preview" width="200">
+
+        <script>
+            const input = document.getElementById("image");
+            const preview = document.getElementById("birdPreview");
+
+            input.addEventListener("input", () => {
+                preview.src = input.value || "https://cdn.pixabay.com/photo/2022/12/10/16/17/dove-of-peace-7647368_1280.jpg";
+            });
+        </script>
+
+        <!-- update the button text -->
+        <button type="submit">Update Bird</button>
+    </form>
+    <a class="birds-index-link" href="/birds">
+        <div class="index-link-text">Back to Birds</div>
+    </a>
+</body>
+
+</html>
