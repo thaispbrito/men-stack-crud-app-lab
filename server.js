@@ -33,9 +33,7 @@ const Bird = require("./models/Bird.js");
 app.use(express.urlencoded({ extended: false }));
 app.use(methodOverride("_method"));
 // app.use(morgan("dev"));
-
-// Middleware to serve static files for styling the app
- app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public")));  // to serve static files for styling the app
 
 
 // BUILD THE ROUTES
@@ -52,7 +50,7 @@ app.get("/birds", async (req, res) => {
     res.render("birds/index.ejs", { birds: allBirds });
 });
 
-// New (must come before /birds/:birdId) - GET /birds/new
+// New - GET /birds/new (must come before /birds/:birdId) 
 app.get("/birds/new", (req, res) => {
     res.render("birds/new.ejs");
 });

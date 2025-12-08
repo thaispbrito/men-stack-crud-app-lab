@@ -10,7 +10,9 @@
 
 <body>
     <h1>Create a New Bird!</h1>
-    <a href="/birds/">Back to Birds</a>
+    <a class="birds-index-link" href="/birds/">
+        <div class="index-link-text">Back to Birds</div>
+    </a>
 
     <!-- Uses POST /birds to create a new resource -->
     <form action="/birds" method="POST">
@@ -18,9 +20,11 @@
         <label for="name">Name:</label>
         <input type="text" name="name" id="name" required />
 
-        <label for="canFly">Able to Fly?</label>
-        <input type="checkbox" name="canFly" id="canFly" />
- 
+        <div class="checkbox-div">
+            <label for="canFly">Able to Fly?</label>
+            <input type="checkbox" name="canFly" id="canFly" />
+        </div>
+
         <label for="description">Description:</label>
         <textarea name="description" id="description" maxLength="150" required></textarea>
   
@@ -28,12 +32,12 @@
         <input type='url' name="image" id="image" />
 
         <!-- Image Preview -->
-        <img id="birdPreview" src="https://cdn.pixabay.com/photo/2022/12/10/16/17/dove-of-peace-7647368_1280.jpg" alt="Bird preview" width="200">
+        <img id="bird-preview" src="https://cdn.pixabay.com/photo/2022/12/10/16/17/dove-of-peace-7647368_1280.jpg" alt="Bird preview" width="200">
 
         <!-- Add event listener for the image preview -->
         <script>
             const input = document.getElementById("image");
-            const preview = document.getElementById("birdPreview");
+            const preview = document.getElementById("bird-preview");
 
             // Update the image preview whenever the user types a URL
             input.addEventListener("input", () => {

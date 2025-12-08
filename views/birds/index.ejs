@@ -9,14 +9,20 @@
 </head>
 
 <body>
-    <h1>All Birds</h1>
+    <div class="index-header-div">
+        <a class="homepage" href="/">Back to Homepage</a>
+        <h1>All Birds</h1>
+        <a class="add-bird" href="/birds/new">Add bird</a>
+    </div>
+ 
     <ul>
         <% birds.forEach(bird=> { %>
-            <li>
-                <a href="/birds/<%= bird._id %>"> <%= bird.name %> </a>
-            </li>
+        <li>
+            <a class="bird-cards" href="/birds/<%= bird._id %>"> <%= bird.name %> </a>
+        </li>
         <% }); %>
     </ul>
+
 </body>
 
 </html>

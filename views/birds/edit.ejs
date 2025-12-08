@@ -14,15 +14,17 @@
     <form action="/birds/<%=bird._id%>?_method=PUT" method="POST">
         <label for="name">Name:</label>
         <input type="text" name="name" value="<%= bird.name %>" required/>
-
-        <label for="canFly">Able to Fly?</label>
-        <input 
-            type="checkbox" 
-            name="canFly"
-            <% if (bird.canFly) { %>
-                checked
-            <% } %> 
-        />
+   
+        <div class="checkbox-div">
+            <label for="canFly">Able to Fly?</label>
+            <input 
+                type="checkbox" 
+                name="canFly"
+                <% if (bird.canFly) { %>
+                    checked
+                <% } %> 
+            />
+        </div>
 
         <label for="description">Description:</label>
         <textarea name="description" maxLength="150" required><%= bird.description %></textarea>
@@ -32,11 +34,11 @@
 
         
         <!-- Image Preview -->
-        <img id="birdPreview" src="<%= bird.image ? bird.image : "https://cdn.pixabay.com/photo/2022/12/10/16/17/dove-of-peace-7647368_1280.jpg" %>" alt="Bird preview" width="200">
+        <img id="bird-preview" src="<%= bird.image ? bird.image : "https://cdn.pixabay.com/photo/2022/12/10/16/17/dove-of-peace-7647368_1280.jpg" %>" alt="Bird preview" width="200">
 
         <script>
             const input = document.getElementById("image");
-            const preview = document.getElementById("birdPreview");
+            const preview = document.getElementById("bird-preview");
 
             input.addEventListener("input", () => {
                 preview.src = input.value || "https://cdn.pixabay.com/photo/2022/12/10/16/17/dove-of-peace-7647368_1280.jpg";
